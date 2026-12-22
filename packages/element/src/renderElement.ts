@@ -1412,7 +1412,6 @@ const drawElement = (
       break;
     }
     default: {
-      // @ts-ignore
       throw new Error(`Unimplemented type ${element.type}`);
     }
   }
