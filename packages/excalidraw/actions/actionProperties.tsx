@@ -1788,7 +1788,6 @@ export const actionChangeFontFamily = register<{
         }
         cachedElements.clear();
       };
-      // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isOpened, app]);
 
     return (
