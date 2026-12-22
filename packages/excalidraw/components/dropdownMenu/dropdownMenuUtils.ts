@@ -13,7 +13,6 @@ const getMenuComponent = (component: string) => (children: React.ReactNode) => {
   if (!comp) {
     return null;
   }
-  //@ts-ignore
   return comp;
 };
 
