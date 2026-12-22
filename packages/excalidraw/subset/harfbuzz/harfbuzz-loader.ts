@@ -26,8 +26,9 @@ const load = (): Promise<{
     try {
       const module = await WebAssembly.instantiate(binary);
       const harfbuzzJsWasm = module.instance.exports;
-      // @ts-expect-error since `.buffer` is custom prop
-      const heapu8 = new Uint8Array(harfbuzzJsWasm.memory.buffer);
+      const heapu8 = new Uint8Array(
+        (harfbuzzJsWasm.memory as WebAssembly.Memory).buffer,
+      );
 
       const hbSubset = {
         subset: (fontBuffer: ArrayBuffer, codePoints: ReadonlySet<number>) => {

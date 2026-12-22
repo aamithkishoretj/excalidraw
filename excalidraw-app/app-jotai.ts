@@ -25,8 +25,7 @@ export const useAtomWithInitialValue = <
 
   useLayoutEffect(() => {
     if (typeof initialValue === "function") {
-      // @ts-ignore
-      setValue(initialValue());
+      setValue((initialValue as () => T)());
     } else {
       setValue(initialValue);
     }
