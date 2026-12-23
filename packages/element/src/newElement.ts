@@ -112,7 +112,10 @@ const _newElementBase = <T extends ExcalidrawElement>(
     link = null,
     locked = DEFAULT_ELEMENT_PROPS.locked,
     ...rest
-  }: ElementConstructorOpts & Omit<Partial<ExcalidrawGenericElement>, "type">,
+  }: ElementConstructorOpts &
+    Omit<Partial<ExcalidrawGenericElement>, "type"> & {
+      points?: ExcalidrawLinearElement["points"];
+    },
 ) => {
   // NOTE (mtolmacs): This is a temporary check to detect extremely large
   // element position or sizing
@@ -131,7 +134,6 @@ const _newElementBase = <T extends ExcalidrawElement>(
       y,
       width,
       height,
-      // @ts-ignore
       points: rest.points,
     });
   }
