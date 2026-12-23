@@ -58,7 +58,6 @@ const idsToElements = (ids: (Id | ElementLike)[], cache: Cache = {}) => {
         versionNonce,
         ...cached,
       } as ExcalidrawElement;
-      // @ts-ignore
       cache[uid] = elem;
       acc.push(elem);
       return acc;
