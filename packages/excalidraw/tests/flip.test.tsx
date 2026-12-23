@@ -434,7 +434,7 @@ describe("arrow", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box!!!
-  it.skip("flips an unrotated arrow horizontally with line outside min/max points bounds", async () => {
+  it("flips an unrotated arrow horizontally with line outside min/max points bounds", async () => {
     const arrow = createLinearElementsWithCurveOutsideMinMaxPoints("arrow");
     API.setElements([arrow]);
     API.setAppState({ selectedElementIds: { [arrow.id]: true } });

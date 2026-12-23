@@ -515,7 +515,7 @@ describe("adding elements to frames", () => {
   const commonTestCases = async (
     func: typeof resizeFrameOverElement | typeof dragElementIntoFrame,
   ) => {
-    describe.skip("when frame is in a layer below", async () => {
+    describe("when frame is in a layer below", async () => {
       it("should add an element", async () => {
         API.setElements([frame, rect2]);
 
@@ -604,7 +604,7 @@ describe("adding elements to frames", () => {
     });
 
     describe("when frame is in an inner layer", async () => {
-      it.skip("should add elements", async () => {
+      it("should add elements", async () => {
         API.setElements([rect2, frame, rect3]);
 
         func(frame, rect2);
@@ -615,7 +615,7 @@ describe("adding elements to frames", () => {
         expectEqualIds([rect2, rect3, frame]);
       });
 
-      it.skip("should add elements when there are other other elements in between", async () => {
+      it("should add elements when there are other other elements in between", async () => {
         API.setElements([rect2, rect1, frame, rect4, rect3]);
 
         func(frame, rect2);
@@ -683,7 +683,7 @@ describe("adding elements to frames", () => {
   describe("resizing frame over elements", async () => {
     await commonTestCases(resizeFrameOverElement);
 
-    it.skip("resizing over text containers and labelled arrows", async () => {
+    it("resizing over text containers and labelled arrows", async () => {
       await resizingTest(
         "rectangle",
         ["frame", "rectangle", "text"],
@@ -733,7 +733,7 @@ describe("adding elements to frames", () => {
       // );
     });
 
-    it.skip("should add arrow bound with text when frame is in a layer below", async () => {
+    it("should add arrow bound with text when frame is in a layer below", async () => {
       API.setElements([frame, arrow, text]);
 
       resizeFrameOverElement(frame, arrow);
@@ -753,7 +753,7 @@ describe("adding elements to frames", () => {
       expectEqualIds([arrow, text, frame]);
     });
 
-    it.skip("should add arrow bound with text when frame is in an inner layer", async () => {
+    it("should add arrow bound with text when frame is in an inner layer", async () => {
       API.setElements([arrow, frame, text]);
 
       resizeFrameOverElement(frame, arrow);

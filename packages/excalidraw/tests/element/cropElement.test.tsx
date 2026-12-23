@@ -517,7 +517,6 @@ describe("Cropping and other features", async () => {
       type: "canvas",
       data: {
         elements: [image],
-        // @ts-ignore
         appState: h.state,
         files: h.app.files,
       },
@@ -533,7 +532,6 @@ describe("Cropping and other features", async () => {
       type: "svg",
       data: {
         elements: [image],
-        // @ts-ignore
         appState: h.state,
         files: h.app.files,
       },
