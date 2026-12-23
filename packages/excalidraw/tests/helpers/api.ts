@@ -147,12 +147,10 @@ export class API {
   };
 
   static getUndoStack = () => {
-    // @ts-ignore
     return h.history.undoStack;
   };
 
   static getRedoStack = () => {
-    // @ts-ignore
     return h.history.redoStack;
   };
 
