@@ -197,6 +197,17 @@ const createLinearElementsWithCurveOutsideMinMaxPoints = (
   });
 };
 
+const createAndSelectCurveOutsideMinMaxPoints = (
+  type: "line" | "arrow",
+  angle: Radians = 0 as Radians,
+) => {
+  const element = createLinearElementsWithCurveOutsideMinMaxPoints(type, {
+    angle,
+  });
+  API.setElements([element]);
+  API.setAppState({ selectedElementIds: { [element.id]: true } });
+};
+
 const checkElementsBoundingBox = async (
   element1: ExcalidrawElement,
   element2: ExcalidrawElement,
@@ -434,10 +445,8 @@ describe("arrow", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box!!!
-  it.skip("flips an unrotated arrow horizontally with line outside min/max points bounds", async () => {
-    const arrow = createLinearElementsWithCurveOutsideMinMaxPoints("arrow");
-    API.setElements([arrow]);
-    API.setAppState({ selectedElementIds: { [arrow.id]: true } });
+  it("flips an unrotated arrow horizontally with line outside min/max points bounds", async () => {
+    createAndSelectCurveOutsideMinMaxPoints("arrow");
 
     await checkHorizontalFlip(
       MULTIPOINT_LINEAR_ELEMENT_FLIP_TOLERANCE_IN_PIXELS,
@@ -445,13 +454,10 @@ describe("arrow", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box!!!
-  it.skip("flips a rotated arrow horizontally with line outside min/max points bounds", async () => {
+  it("flips a rotated arrow horizontally with line outside min/max points bounds", async () => {
     const originalAngle = (Math.PI / 4) as Radians;
     const expectedAngle = ((7 * Math.PI) / 4) as Radians;
-    const line = createLinearElementsWithCurveOutsideMinMaxPoints("arrow");
-    API.updateElement(line, { angle: originalAngle });
-    API.setElements([line]);
-    API.setAppState({ selectedElementIds: { [line.id]: true } });
+    createAndSelectCurveOutsideMinMaxPoints("arrow", originalAngle);
 
     await checkRotatedVerticalFlip(
       expectedAngle,
@@ -460,22 +466,17 @@ describe("arrow", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box!!!
-  it.skip("flips an unrotated arrow vertically with line outside min/max points bounds", async () => {
-    const arrow = createLinearElementsWithCurveOutsideMinMaxPoints("arrow");
-    API.setElements([arrow]);
-    API.setAppState({ selectedElementIds: { [arrow.id]: true } });
+  it("flips an unrotated arrow vertically with line outside min/max points bounds", async () => {
+    createAndSelectCurveOutsideMinMaxPoints("arrow");
 
     await checkVerticalFlip(MULTIPOINT_LINEAR_ELEMENT_FLIP_TOLERANCE_IN_PIXELS);
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box!!!
-  it.skip("flips a rotated arrow vertically with line outside min/max points bounds", async () => {
+  it("flips a rotated arrow vertically with line outside min/max points bounds", async () => {
     const originalAngle = (Math.PI / 4) as Radians;
     const expectedAngle = ((7 * Math.PI) / 4) as Radians;
-    const line = createLinearElementsWithCurveOutsideMinMaxPoints("arrow");
-    API.updateElement(line, { angle: originalAngle });
-    API.setElements([line]);
-    API.setAppState({ selectedElementIds: { [line.id]: true } });
+    createAndSelectCurveOutsideMinMaxPoints("arrow", originalAngle);
 
     await checkRotatedVerticalFlip(
       expectedAngle,
@@ -507,7 +508,7 @@ describe("line", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box
-  it.skip("flips an unrotated line horizontally with line outside min/max points bounds", async () => {
+  it("flips an unrotated line horizontally with line outside min/max points bounds", async () => {
     const line = createLinearElementsWithCurveOutsideMinMaxPoints("line");
     API.setElements([line]);
     API.setAppState({ selectedElementIds: { [line.id]: true } });
@@ -518,7 +519,7 @@ describe("line", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box
-  it.skip("flips an unrotated line vertically with line outside min/max points bounds", async () => {
+  it("flips an unrotated line vertically with line outside min/max points bounds", async () => {
     const line = createLinearElementsWithCurveOutsideMinMaxPoints("line");
     API.setElements([line]);
     API.setAppState({ selectedElementIds: { [line.id]: true } });
@@ -527,7 +528,7 @@ describe("line", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box
-  it.skip("flips a rotated line horizontally with line outside min/max points bounds", async () => {
+  it("flips a rotated line horizontally with line outside min/max points bounds", async () => {
     const originalAngle = (Math.PI / 4) as Radians;
     const expectedAngle = ((7 * Math.PI) / 4) as Radians;
     const line = createLinearElementsWithCurveOutsideMinMaxPoints("line");
@@ -542,13 +543,10 @@ describe("line", () => {
   });
 
   //TODO: elements with curve outside minMax points have a wrong bounding box
-  it.skip("flips a rotated line vertically with line outside min/max points bounds", async () => {
+  it("flips a rotated line vertically with line outside min/max points bounds", async () => {
     const originalAngle = (Math.PI / 4) as Radians;
     const expectedAngle = ((7 * Math.PI) / 4) as Radians;
-    const line = createLinearElementsWithCurveOutsideMinMaxPoints("line");
-    API.updateElement(line, { angle: originalAngle });
-    API.setElements([line]);
-    API.setAppState({ selectedElementIds: { [line.id]: true } });
+    createAndSelectCurveOutsideMinMaxPoints("line", originalAngle);
 
     await checkRotatedVerticalFlip(
       expectedAngle,

@@ -313,7 +313,7 @@ export const assertElements = <T extends AllPossibleKeys<ExcalidrawElement>>(
   const mappedActualElements = actualElements.map((el) => {
     const expectedElement = map_expectedElements.get(el.id);
     if (expectedElement) {
-      const pickedAttrs: Record<string, any> = {};
+      const pickedAttrs: Record<string | symbol, unknown> = {};
 
       for (const key of Object.keys(expectedElement)) {
         if (key === "selected") {
@@ -324,7 +324,6 @@ export const assertElements = <T extends AllPossibleKeys<ExcalidrawElement>>(
       }
 
       if (ORIG_ID in expectedElement) {
-        // @ts-ignore
         pickedAttrs[ORIG_ID] = (el as any)[ORIG_ID];
       }
 

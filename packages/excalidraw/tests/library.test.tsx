@@ -39,10 +39,9 @@ const mockLibraryFilePromise = new Promise<Blob>(async (resolve, reject) => {
 });
 
 vi.mock("../data/filesystem.ts", async (importOriginal) => {
-  const module = await importOriginal();
+  const module = await importOriginal<typeof import("../data/filesystem")>();
   return {
     __esmodule: true,
-    //@ts-ignore
     ...module,
     fileOpen: vi.fn(() => mockLibraryFilePromise),
   };

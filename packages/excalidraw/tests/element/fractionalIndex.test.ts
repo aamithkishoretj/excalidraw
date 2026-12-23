@@ -1,4 +1,3 @@
-/* eslint-disable no-lone-blocks */
 import { arrayToMap } from "@excalidraw/common";
 
 import {
@@ -418,31 +417,29 @@ describe("sync invalid indices with array order", () => {
       },
     });
 
-    {
-      testMovedIndicesSync({
-        elements: [
-          { id: "A", index: "a1" },
-          { id: "B", index: "a0" },
-          { id: "C", index: "a2" },
-        ],
-        movedElements: ["B", "C"],
-        expect: {
-          unchangedElements: ["A"],
-        },
-      });
+    testMovedIndicesSync({
+      elements: [
+        { id: "A", index: "a1" },
+        { id: "B", index: "a0" },
+        { id: "C", index: "a2" },
+      ],
+      movedElements: ["B", "C"],
+      expect: {
+        unchangedElements: ["A"],
+      },
+    });
 
-      testMovedIndicesSync({
-        elements: [
-          { id: "A", index: "a1" },
-          { id: "B", index: "a0" },
-          { id: "C", index: "a2" },
-        ],
-        movedElements: ["A", "B"],
-        expect: {
-          unchangedElements: ["C"],
-        },
-      });
-    }
+    testMovedIndicesSync({
+      elements: [
+        { id: "A", index: "a1" },
+        { id: "B", index: "a0" },
+        { id: "C", index: "a2" },
+      ],
+      movedElements: ["A", "B"],
+      expect: {
+        unchangedElements: ["C"],
+      },
+    });
 
     testMovedIndicesSync({
       elements: [

@@ -1552,7 +1552,7 @@ describe("repairing bindings", () => {
   });
 
   it("should remove bindings of deleted elements from boundElements when repair is true", () => {
-    const container = API.createElement({
+    let container = API.createElement({
       type: "rectangle",
       boundElements: [],
     });
@@ -1575,13 +1575,10 @@ describe("repairing bindings", () => {
     };
     expect(container.boundElements).toEqual([]);
 
-    const nonExistentBinding = { type: "text", id: "non-existent" };
-    // @ts-ignore
-    container.boundElements = [
-      obsoleteBinding,
-      invisibleBinding,
-      nonExistentBinding,
-    ];
+    const nonExistentBinding = { type: "text" as const, id: "non-existent" };
+    container = newElementWith(container, {
+      boundElements: [obsoleteBinding, invisibleBinding, nonExistentBinding],
+    });
 
     let restoredElements = restore.restoreElements(
       [container, invisibleBoundElement, boundElement],
