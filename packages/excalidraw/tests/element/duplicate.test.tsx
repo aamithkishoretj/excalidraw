@@ -99,12 +99,16 @@ describe("duplicating single elements", () => {
       points: [pointFrom<LocalPoint>(1, 2), pointFrom<LocalPoint>(3, 4)],
     });
 
-    const copy = duplicateElement(null, new Map(), element, true);
+    const copy: typeof element & { __proto__?: unknown } = duplicateElement(
+      null,
+      new Map(),
+      element,
+      true,
+    );
 
     assertCloneObjects(element, copy);
 
     // assert we clone the object's prototype
-    // @ts-ignore
     expect(copy.__proto__).toEqual({ hello: "world" });
     expect(copy.hasOwnProperty("hello")).toBe(false);
 
