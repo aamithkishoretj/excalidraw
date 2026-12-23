@@ -515,7 +515,7 @@ describe("adding elements to frames", () => {
   const commonTestCases = async (
     func: typeof resizeFrameOverElement | typeof dragElementIntoFrame,
   ) => {
-    describe("when frame is in a layer below", async () => {
+    describe("when frame is in a layer below", () => {
       it("should add an element", async () => {
         API.setElements([frame, rect2]);
 
