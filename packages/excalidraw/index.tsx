@@ -195,8 +195,8 @@ const ExcalidrawBase = (props: ExcalidrawProps) => {
     }
 
     // Block pinch-zooming on iOS outside of the content area
-    const handleTouchMove = (event: TouchEvent) => {
-      // @ts-ignore
+    // (`scale` is a non-standard WebKit property)
+    const handleTouchMove = (event: TouchEvent & { scale?: number }) => {
       if (typeof event.scale === "number" && event.scale !== 1) {
         event.preventDefault();
       }
