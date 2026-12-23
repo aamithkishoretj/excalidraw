@@ -93,8 +93,7 @@ describe("duplicating single elements", () => {
       opacity: 100,
     });
 
-    // @ts-ignore
-    element.__proto__ = { hello: "world" };
+    Object.setPrototypeOf(element, { hello: "world" });
 
     mutateElement(element, new Map(), {
       points: [pointFrom<LocalPoint>(1, 2), pointFrom<LocalPoint>(3, 4)],
