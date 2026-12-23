@@ -7,8 +7,7 @@ const getMenuComponent = (component: string) => (children: React.ReactNode) => {
       typeof child.type !== "string" &&
       //@ts-ignore
       child?.type.displayName &&
-      //@ts-ignore
-      child.type.displayName === component,
+      (child.type as React.ComponentType).displayName === component,
   );
   if (!comp) {
     return null;
